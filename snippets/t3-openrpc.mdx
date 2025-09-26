@@ -1,0 +1,199 @@
+export const data = {
+    openrpc: "1.2.6",
+    info: {
+        title: "Trinity Blockchain Node API",
+        version: "0.1.0",
+        description: "JSON-RPC API for Trinity blockchain node with user data management and TEE integration",
+        contact: {
+            name: "Trinity Team"
+        }
+    },
+    servers: [
+        {
+            url: "ws://localhost:9944",
+            description: "Trinity blockchain node WebSocket endpoint"
+        },
+        {
+            url: "http://localhost:9944",
+            description: "Trinity blockchain node HTTP endpoint"
+        }
+    ],
+    methods: [
+        {
+            name: "userStorage_upsertUserData",
+            summary: "Upsert user data",
+            description: "Store or update user data in the blockchain with IPFS integration",
+            params: [
+                {
+                    name: "user_address",
+                    description: "Ethereum address of the user",
+                    required: true,
+                    schema: {
+                        type: "string",
+                        format: "address"
+                    }
+                },
+                {
+                    name: "encrypted_upsert_request",
+                    description: "Encrypted request data for user data upsertion",
+                    required: true,
+                    schema: {
+                        type: "array",
+                        items: {
+                            type: "integer",
+                            minimum: 0,
+                            maximum: 255
+                        }
+                    }
+                }
+            ],
+            result: {
+                name: "UpsertUserDataResult",
+                description: "Result of the user data upsertion operation",
+                schema: {
+                    type: "object",
+                    properties: {
+                        user_profile_cid_new: {
+                            type: "string",
+                            description: "New CID for the user profile"
+                        },
+                        upsert_tx: {
+                            type: "object",
+                            description: "Transaction hash and details for the upsert operation"
+                        }
+                    },
+                    required: [
+                        "user_profile_cid_new",
+                        "upsert_tx"
+                    ]
+                }
+            },
+            examples: [
+                {
+                    name: "upsertUserDataExample",
+                    params: [
+                        {
+                            name: "user_address",
+                            value: "0x1234567890123456789012345678901234567890"
+                        },
+                        {
+                            name: "encrypted_upsert_request",
+                            value: [1, 2, 3]
+                        }
+                    ],
+                    result: {
+                        name: "UpsertUserDataResult",
+                        value: {
+                            user_profile_cid_new: "Qm1234567890123456789012345678901234567890",
+                            upsert_tx: {
+                                hash: "0x1234567890123456789012345678901234567890",
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            name: "userStorage_retrieveUserData",
+            summary: "Retrieve user data",
+            description: "Retrieve user data from the blockchain using a data token",
+            params: [
+                {
+                    name: "user_address",
+                    description: "Ethereum address of the user",
+                    required: true,
+                    schema: {
+                        type: "string",
+                        format: "address"
+                    }
+                },
+                {
+                    name: "data_token",
+                    description: "Data token with signature for authentication",
+                    required: true,
+                    schema: {
+                        type: "object",
+                        description: "Data token with signature"
+                    }
+                }
+            ],
+            result: {
+                name: "GetProfileResponse",
+                description: "User profile data retrieved from the blockchain",
+                schema: {
+                    type: "object",
+                    description: "User profile response data"
+                }
+            }
+        },
+        {
+            name: "userStorage_removeUser",
+            summary: "Remove user data",
+            description: "Remove user data from the blockchain",
+            params: [
+                {
+                    name: "user_address",
+                    description: "Ethereum address of the user",
+                    required: true,
+                    schema: {
+                        type: "string",
+                        format: "address"
+                    }
+                },
+                {
+                    name: "user_sig",
+                    description: "User signature for authentication",
+                    required: true,
+                    schema: {
+                        type: "string",
+                        format: "signature"
+                    }
+                }
+            ],
+            result: {
+                name: "RemoveUserDataResult",
+                description: "Result of the user data removal operation",
+                schema: {
+                    type: "object",
+                    properties: {
+                        user_profile_cid_removed: {
+                            type: "string",
+                            description: "CID of the removed user profile"
+                        },
+                        remove_tx: {
+                            type: "object",
+                            description: "Transaction hash and details for the removal operation"
+                        }
+                    },
+                    required: [
+                        "user_profile_cid_removed",
+                        "remove_tx"
+                    ]
+                }
+            }
+        }
+    ],
+    components: {
+        schemas: {
+            Address: {
+                type: "string",
+                format: "address",
+                description: "Ethereum address"
+            },
+            Signature: {
+                type: "string",
+                format: "signature",
+                description: "Digital signature"
+            },
+            Cid: {
+                type: "string",
+                description: "Content Identifier (IPFS CID)"
+            },
+            TransactionHash: {
+                type: "string",
+                description: "Blockchain transaction hash"
+            }
+        }
+    }
+
+}

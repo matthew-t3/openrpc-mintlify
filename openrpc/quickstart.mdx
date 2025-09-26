@@ -1,0 +1,75 @@
+
+export const metadata ={
+    title: "Quickasdfsdfsstart",
+    description: "This is a description",
+    test: "Hello"
+}
+
+import { Counter } from '/snippets/json.jsx'
+import { data } from '/snippets/t3-openrpc.mdx'
+import OpenRPC from '/snippets/openrpc.mdx'
+
+<Counter text={data} />
+<OpenRPC />
+<h2 noAnchor>Header without anchor link</h2>
+
+```javascript Code Block Example
+const hello = "world";
+```
+
+<CodeGroup>
+
+```javascript helloWorld.js
+console.log("Hello World");
+```
+
+```python hello_world.py
+print('Hello World!')
+```
+
+```java HelloWorld.java
+class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+```
+
+</CodeGroup>
+
+<RequestExample>
+
+```bash Request
+  curl --request POST \
+    --url https://dog-api.kinduff.com/api/facts
+```
+
+```python hello_world.py
+print('Hello World!')
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{ "status": "success" }
+```
+
+```json 400
+{ "status": "success" }
+```
+
+</ResponseExample>
+
+<ParamField path="param" type="string" required>
+  An example of a parameter field
+</ParamField>
+
+<ResponseField name="response" type="string" required>
+  A response field example
+</ResponseField>
+
+<ResponseField name="status" type="string" required>
+  A response field example
+</ResponseField> 

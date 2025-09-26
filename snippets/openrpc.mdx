@@ -1,0 +1,19 @@
+import { data } from "/snippets/t3-openrpc.mdx";
+import { Params } from "/snippets/openrpc/params.jsx";
+import { Result } from "/snippets/openrpc/result.jsx";
+import { getMethods } from '/snippets/sample.jsx'
+
+export const MethodData = ({ data, children }) => {
+  const method = (data?.methods || []).find((method) => method.name === children)
+  
+  return (
+    <>
+      <Params params={method?.params || []} />
+      <Result result={method?.result || {}} />
+    </>
+  )
+}
+
+<MethodData data={data}>
+  {methodName}
+</MethodData>

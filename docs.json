@@ -1,0 +1,80 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "theme": "mint",
+  "name": "Trinity Documentation",
+  "logo": {
+    "dark": "/logo/t3-white-long.svg",
+    "light": "/logo/t3-black-long.svg"
+  },
+  "favicon": "/favicon.png",
+  "colors": {
+    "primary": "#0D9373",
+    "light": "#07C983",
+    "dark": "#0D9373"
+  },
+  "topbarLinks": [
+    {
+      "name": "Support",
+      "url": "https://github.com/your-org/trinity/issues"
+    }
+  ],
+  "topbarCtaButton": {
+    "name": "GitHub",
+    "url": "https://github.com/your-org/trinity"
+  },
+  "tabs": [
+    {
+      "name": "API Reference",
+      "url": "api-reference"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "Discord",
+      "icon": "message-circle",
+      "url": "https://discord.gg/your-discord"
+    },
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/your-org/trinity"
+    }
+  ],
+  "navigation": {
+    "global": {
+      "anchors": [
+        {
+          "anchor": "terminal3.io",
+          "href": "https://terminal3.io",
+          "icon": "house"
+        }
+      ]
+    },
+    "tabs": [
+      {
+        "tab": "OpenRPC",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "openrpc/intro",
+              {
+                "group": "User Storage",
+                "pages": [
+                  "openrpc/methods/user-storage/upsertuserdata",
+                  "openrpc/methods/user-storage/retrieveuserdata",
+                  "openrpc/methods/user-storage/removeuser"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footerSocials": {
+    "twitter": "https://twitter.com/your-twitter",
+    "github": "https://github.com/your-org/trinity",
+    "linkedin": "https://www.linkedin.com/company/your-company"
+  }
+}
